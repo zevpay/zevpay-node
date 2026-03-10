@@ -1,0 +1,59 @@
+{
+  "name": "@zevpay/node",
+  "version": "0.1.0",
+  "description": "Official ZevPay Node.js SDK for the Checkout REST API",
+  "author": "ZevPay <dev@zevpay.ng>",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "zevpay",
+    "payments",
+    "checkout",
+    "nigeria",
+    "fintech",
+    "sdk",
+    "bank-transfer",
+    "payid"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zevpay/zevpay-node.git"
+  },
+  "homepage": "https://docs.zevpaycheckout.com/sdks/node",
+  "bugs": {
+    "url": "https://github.com/zevpay/zevpay-node/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^25.4.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  }
+}
