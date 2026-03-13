@@ -64,7 +64,8 @@ export class ApiClient {
         clearTimeout(timer);
 
         if (response.ok) {
-          return (await response.json()) as T;
+          const json = (await response.json()) as Record<string, unknown>;
+          return (json.data ?? json) as T;
         }
 
         const errorBody = await parseErrorBody(response);
