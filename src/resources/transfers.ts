@@ -54,7 +54,7 @@ export class Transfers {
 
   /** Verify a transfer status */
   async verify(reference: string): Promise<Transfer> {
-    return this.client.request<Transfer>('GET', `/v1/checkout/transfer/${reference}/verify`);
+    return this.client.request<Transfer>('GET', `/v1/checkout/transfer/${encodeURIComponent(reference)}/verify`);
   }
 
   /** List all supported banks */

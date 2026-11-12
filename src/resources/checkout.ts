@@ -36,11 +36,14 @@ export class Checkout {
     );
   }
 
-  /** Verify a checkout session payment status */
-  async verify(sessionId: string): Promise<CheckoutVerification> {
+  /**
+   * Verify a checkout payment. Accepts the session ID, our transaction
+   * reference, or your own `reference` from initialize.
+   */
+  async verify(idOrReference: string): Promise<CheckoutVerification> {
     return this.client.request<CheckoutVerification>(
       'GET',
-      `/v1/checkout/session/${sessionId}/verify`,
+      `/v1/checkout/session/${encodeURIComponent(idOrReference)}/verify`,
     );
   }
 
